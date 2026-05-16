@@ -1,0 +1,10 @@
+{
+  "name": "unilibrary-admin-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based library admin and entry kiosk system.",
+  "scripts": {
+    "dev": "npx serve . -l 4173"
+  },
+  "devDependencies": {}
+}

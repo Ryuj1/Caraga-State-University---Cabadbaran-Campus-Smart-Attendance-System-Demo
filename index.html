@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniLibrary System</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f6fbf7;
+      color: #123022;
+    }
+    main {
+      width: min(480px, calc(100% - 32px));
+      display: grid;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    p {
+      margin: 0;
+      color: #607568;
+      line-height: 1.5;
+    }
+    nav {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    a {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid #d8e8dd;
+      border-radius: 8px;
+      background: #fff;
+      color: #15803d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>UniLibrary System</h1>
+    <p>Select the workspace you want to open.</p>
+    <nav aria-label="Application entry points">
+      <a href="src/admin.html">Open Admin System</a>
+      <a href="src/kiosk.html">Open Entry Kiosk</a>
+    </nav>
+  </main>
+</body>
+</html>

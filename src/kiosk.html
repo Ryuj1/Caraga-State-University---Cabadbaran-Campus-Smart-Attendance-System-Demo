@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniLibrary Entry Kiosk</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body class="kiosk-page">
+  <main class="kiosk-overlay open" id="kioskOverlay">
+    <div class="kiosk-shell">
+      <div class="kiosk-top">
+        <span id="kioskClock"></span>
+      </div>
+      <header class="kiosk-header">
+        <h1><i class="ti ti-building-library"></i><span id="kioskLibraryName">University Library</span></h1>
+        <p>Entry & Exit System</p>
+      </header>
+      <div class="kiosk-card">
+        <div id="kioskForm" class="kiosk-form">
+          <div class="tab-row">
+            <button type="button" class="kiosk-tab active" data-kiosk-tab="entry"><i class="ti ti-door-enter"></i>Library Entry</button>
+            <button type="button" class="kiosk-tab" data-kiosk-tab="exit"><i class="ti ti-door-exit"></i>Library Exit</button>
+          </div>
+          <div class="kiosk-help">Facial recognition is the main attendance method. Manual entry is available as backup.</div>
+          <section class="face-panel">
+            <div class="camera-frame">
+              <video id="faceVideo" autoplay muted playsinline></video>
+              <div class="scan-ring"></div>
+              <div class="camera-placeholder" id="cameraPlaceholder"><i class="ti ti-face-id"></i><span>Camera ready</span></div>
+            </div>
+            <div class="face-actions">
+              <label>Recognition Profile<select id="faceProfileSelect"></select></label>
+              <div class="face-reference" id="faceReference">
+                <i class="ti ti-photo"></i>
+                <span>No reference photo selected</span>
+              </div>
+              <button class="ghost-btn" type="button" id="startCameraBtn"><i class="ti ti-camera"></i>Start Camera</button>
+              <button class="ghost-btn is-hidden" type="button" id="turnOffCameraBtn"><i class="ti ti-camera-off"></i>Turn Off Camera</button>
+              <button class="kiosk-record-btn" type="button" id="scanFaceBtn"><i class="ti ti-face-id"></i><span id="faceButtonLabel">Scan Face for Entry</span></button>
+              <button class="cancel-scan-btn is-hidden" type="button" id="cancelScanBtn"><i class="ti ti-circle-x"></i>Cancel Scan</button>
+              <div class="face-status" id="faceStatus">Waiting for facial scan.</div>
+            </div>
+          </section>
+          <details class="manual-backup">
+            <summary><i class="ti ti-keyboard"></i>Manual backup attendance</summary>
+            <form id="manualBackupForm">
+              <label>Visitor Type</label>
+              <div class="kiosk-type-row">
+                <button type="button" class="type-pill active" data-visitor-type="Student"><i class="ti ti-school"></i>Student</button>
+                <button type="button" class="type-pill" data-visitor-type="Faculty"><i class="ti ti-chalkboard"></i>Faculty</button>
+                <button type="button" class="type-pill" data-visitor-type="Visitor"><i class="ti ti-user"></i>Visitor</button>
+              </div>
+              <label>Full Name<input class="kiosk-input" id="kioskName" required placeholder="Enter your full name"></label>
+              <label>ID Number<input class="kiosk-input" id="kioskId" required placeholder="e.g. STU-001, FAC-002, VIS-003"></label>
+              <button class="kiosk-record-btn" type="submit"><i class="ti ti-check"></i><span id="kioskButtonLabel">Record Backup Entry</span></button>
+            </form>
+          </details>
+        </div>
+        <div class="kiosk-success" id="kioskSuccess">
+          <div class="kiosk-success-icon"><i class="ti ti-circle-check"></i></div>
+          <h2 id="kioskSuccessMsg">Entry Recorded!</h2>
+          <p id="kioskSuccessSub"></p>
+          <button class="kiosk-record-btn narrow" id="newKioskEntryBtn">New Attendance</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="notify-toast" id="toast"><i class="ti ti-circle-check"></i><span id="toastMsg"></span></div>
+  <script type="module" src="modules/kiosk.js"></script>
+</body>
+</html>

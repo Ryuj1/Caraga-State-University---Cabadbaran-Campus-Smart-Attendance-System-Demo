@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniLibrary Admin System</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="brand-mark"><i class="ti ti-books"></i></div>
+      <h1>UniLibrary Admin</h1>
+      <p>Register your admin access request first, then sign in after a super admin approves it.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-auth-tab="login">Login</button>
+        <button class="auth-tab" type="button" data-auth-tab="register">Register</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Username<input id="loginUsername" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary-btn" type="submit"><i class="ti ti-login-2"></i>Sign In</button>
+        <div class="form-message" id="loginMessage"></div>
+      </form>
+      <form id="registerForm" class="auth-form is-hidden">
+        <label>Full Name<input name="name" autocomplete="name" required></label>
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button class="primary-btn" type="submit"><i class="ti ti-user-plus"></i>Submit Request</button>
+        <div class="form-message success" id="registerMessage"></div>
+      </form>
+      <div class="demo-note">Demo super admin: <strong>superadmin</strong> / <strong>superadmin123</strong></div>
+    </div>
+  </section>
+
+  <div class="app is-hidden" id="adminApp">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-title"><i class="ti ti-books"></i>UniLibrary</div>
+        <div class="logo-sub">Admin Management System</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">AD</div>
+        <div>
+          <div class="user-name" id="currentAdminName">Admin User</div>
+          <div class="user-status" id="currentAdminRole">Online</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+        <button class="nav-item" data-page="attendance"><i class="ti ti-calendar-stats"></i>Attendance Records</button>
+        <button class="nav-item" data-page="books" data-permission="manage_books"><i class="ti ti-book"></i>Manage Books</button>
+        <button class="nav-item" data-page="users" data-permission="manage_users"><i class="ti ti-users"></i>Manage Users</button>
+        <button class="nav-item" data-page="admins" data-permission="manage_admins"><i class="ti ti-shield-lock"></i>Admin Management</button>
+        <button class="nav-item" data-page="settings" data-permission="manage_settings"><i class="ti ti-settings"></i>Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn"><i class="ti ti-logout"></i>Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="page active" id="page-dashboard">
+        <div class="breadcrumb"><span>Home</span> / Dashboard</div>
+        <header class="page-header">
+          <h2>Dashboard</h2>
+          <p>Overview of library statistics and activities</p>
+        </header>
+        <div class="stats-grid">
+          <article class="stat-card stat-blue"><div>Total Users</div><strong id="dashTotalUsers">0</strong><i class="ti ti-users"></i></article>
+          <article class="stat-card stat-green"><div>Currently Inside</div><strong id="dashInside">0</strong><i class="ti ti-door-enter"></i></article>
+          <article class="stat-card stat-amber"><div>Total Books</div><strong id="dashTotalBooks">0</strong><i class="ti ti-books"></i></article>
+          <article class="stat-card stat-red"><div>Books Borrowed</div><strong id="dashBorrowed">0</strong><i class="ti ti-book"></i></article>
+        </div>
+        <div class="charts-row">
+          <article class="panel">
+            <h3>Library Entry Trend</h3>
+            <p>Daily entries by visitor type</p>
+            <div class="chart-box"><canvas id="trendChart"></canvas></div>
+          </article>
+          <article class="panel">
+            <h3>Visitor Type Distribution</h3>
+            <p>This week's breakdown</p>
+            <div class="chart-box small"><canvas id="donutChart"></canvas></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><h3>Recent Entries</h3></div>
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Time In</th><th>Status</th></tr></thead>
+            <tbody id="recentEntriesTbody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="page" id="page-attendance">
+        <div class="breadcrumb"><span>Home</span> / Attendance Records</div>
+        <header class="page-header"><h2>Attendance Records</h2><p>All library entries and exits</p></header>
+        <div class="stats-row">
+          <article class="stat-card stat-blue"><div>Total Entries</div><strong id="attTotal">0</strong><i class="ti ti-calendar-stats"></i></article>
+          <article class="stat-card stat-green"><div>Currently Inside</div><strong id="attInside">0</strong><i class="ti ti-door-enter"></i></article>
+          <article class="stat-card stat-purple"><div>Manual Entries</div><strong id="attManual">0</strong><i class="ti ti-keyboard"></i></article>
+        </div>
+        <article class="panel">
+          <div class="table-header">
+            <h3>Attendance Records</h3>
+            <div class="table-actions">
+              <input class="search-box" id="attendanceSearch" placeholder="Search by name or ID">
+              <select class="filter-sel" id="attendanceTypeFilter">
+                <option value="all">All Types</option>
+                <option value="Student">Students</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Visitor">Visitors</option>
+              </select>
+              <button class="export-btn" id="exportAttendanceBtn"><i class="ti ti-download"></i>Export</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Full Name</th><th>Type</th><th>Date</th><th>Time In</th><th>Time Out</th><th>Status</th></tr></thead>
+            <tbody id="attendanceTbody"></tbody>
+          </table>
+          <div class="table-count" id="attendanceCount"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-books">
+        <div class="breadcrumb"><span>Home</span> / Manage Books</div>
+        <header class="page-header"><h2>Manage Books</h2><p>Library book inventory and borrowing status</p></header>
+        <div class="stats-grid three">
+          <article class="stat-card stat-blue"><div>Total Books</div><strong id="booksTotal">0</strong><i class="ti ti-books"></i></article>
+          <article class="stat-card stat-amber"><div>Currently Borrowed</div><strong id="booksBorrowed">0</strong><i class="ti ti-book"></i></article>
+          <article class="stat-card stat-green"><div>Available Copies</div><strong id="booksAvailable">0</strong><i class="ti ti-book-2"></i></article>
+        </div>
+        <article class="panel">
+          <div class="table-header">
+            <h3>Book Inventory</h3>
+            <div class="table-actions">
+              <input class="search-box" id="bookSearch" placeholder="Search books">
+              <button class="add-btn" data-open-modal="bookModal"><i class="ti ti-plus"></i>Add Book</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>ISBN</th><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="booksTbody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="page" id="page-users">
+        <div class="breadcrumb"><span>Home</span> / Manage Users</div>
+        <header class="page-header"><h2>Manage Users</h2><p>Students, faculty, and registered visitors</p></header>
+        <div class="stats-grid three">
+          <article class="stat-card stat-blue"><div>Students</div><strong id="usersStudents">0</strong><i class="ti ti-school"></i></article>
+          <article class="stat-card stat-green"><div>Faculty</div><strong id="usersFaculty">0</strong><i class="ti ti-chalkboard"></i></article>
+          <article class="stat-card stat-amber"><div>Visitors</div><strong id="usersVisitors">0</strong><i class="ti ti-user-check"></i></article>
+        </div>
+        <article class="panel">
+          <div class="table-header">
+            <h3>User Registry</h3>
+            <div class="table-actions">
+              <input class="search-box" id="userSearch" placeholder="Search users">
+              <select class="filter-sel" id="userTypeFilter">
+                <option value="all">All Types</option>
+                <option value="Student">Student</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Visitor">Visitor</option>
+              </select>
+              <button class="add-btn" data-open-modal="userModal"><i class="ti ti-plus"></i>Add User</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Full Name</th><th>Type</th><th>Email</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="page" id="page-admins" data-permission="manage_admins">
+        <div class="breadcrumb"><span>Home</span> / Admin Management</div>
+        <header class="page-header"><h2>Admin Management</h2><p>Only super admins can create and manage admin accounts</p></header>
+        <article class="panel">
+          <div class="table-header">
+            <h3>Admin Accounts</h3>
+            <button class="add-btn" data-open-modal="adminModal"><i class="ti ti-user-plus"></i>Create Admin</button>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="adminsTbody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="breadcrumb"><span>Home</span> / Settings</div>
+        <header class="page-header"><h2>Settings</h2><p>System configuration and preferences</p></header>
+        <article class="settings-section">
+          <h3><i class="ti ti-building-library"></i>Library Information</h3>
+          <div class="setting-row"><div><strong>Library Name</strong><span>Displayed on the entry kiosk</span></div><input class="text-input" id="libraryNameInput"></div>
+          <div class="setting-row"><div><strong>Institution</strong></div><input class="text-input" id="institutionInput"></div>
+          <div class="setting-row"><div><strong>Operating Hours</strong></div><div class="input-pair"><input class="text-input" id="openTimeInput"><input class="text-input" id="closeTimeInput"></div></div>
+        </article>
+        <article class="settings-section">
+          <h3><i class="ti ti-door-enter"></i>Entry Kiosk Settings</h3>
+          <div class="setting-row"><div><strong>Fully Open Kiosk</strong><span>Anyone can walk up and record entry or exit</span></div><label class="toggle"><input id="openKioskSetting" type="checkbox" checked disabled><span></span></label></div>
+          <div class="setting-row"><div><strong>Manual ID Entry</strong><span>Allow manual ID input on the kiosk</span></div><label class="toggle"><input id="manualIdInput" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><strong>Auto Time-out</strong><span>Auto-mark visitors as exited after 12 hours</span></div><label class="toggle"><input id="autoTimeoutInput" type="checkbox"><span></span></label></div>
+        </article>
+        <button class="save-btn" id="saveSettingsBtn">Save Settings</button>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="bookModal">
+    <form class="modal" id="bookForm">
+      <h3>Add New Book</h3>
+      <div class="form-row"><label>ISBN<input name="isbn" required></label><label>Copies<input name="copies" type="number" min="1" value="1" required></label></div>
+      <label>Title<input name="title" required></label>
+      <label>Author<input name="author" required></label>
+      <label>Category<select name="category"><option>Computer Science</option><option>Engineering</option><option>Social Science</option><option>Mathematics</option><option>Literature</option></select></label>
+      <div class="modal-actions"><button class="cancel-btn" type="button" data-close-modal>Cancel</button><button class="save-btn" type="submit">Add Book</button></div>
+    </form>
+  </div>
+
+  <div class="modal-overlay" id="userModal">
+    <form class="modal" id="userForm">
+      <h3>Add New User</h3>
+      <div class="form-row"><label>ID Number<input name="id" required></label><label>Type<select name="type"><option>Student</option><option>Faculty</option><option>Visitor</option></select></label></div>
+      <label>Full Name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>ID/Face Picture<input name="facePhoto" type="file" accept="image/*"></label>
+      <div class="modal-actions"><button class="cancel-btn" type="button" data-close-modal>Cancel</button><button class="save-btn" type="submit">Add User</button></div>
+    </form>
+  </div>
+
+  <input class="is-hidden" id="facePhotoInput" type="file" accept="image/*">
+
+  <div class="modal-overlay" id="adminModal">
+    <form class="modal" id="adminForm">
+      <h3>Create Admin Account</h3>
+      <label>Full Name<input name="name" required></label>
+      <label>Username<input name="username" required autocomplete="off"></label>
+      <label>Password<input name="password" type="password" minlength="6" required autocomplete="new-password"></label>
+      <label>Role<select name="role"><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></label>
+      <div class="modal-actions"><button class="cancel-btn" type="button" data-close-modal>Cancel</button><button class="save-btn" type="submit">Create Account</button></div>
+    </form>
+  </div>
+
+  <div class="notify-toast" id="toast"><i class="ti ti-circle-check"></i><span id="toastMsg"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script type="module" src="modules/app.js"></script>
+</body>
+</html>

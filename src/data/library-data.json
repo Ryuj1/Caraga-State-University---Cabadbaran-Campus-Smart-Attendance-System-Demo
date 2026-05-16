@@ -1,0 +1,65 @@
+{
+  "settings": {
+    "libraryName": "University Library",
+    "institution": "University of Northern Mindanao",
+    "openTime": "07:00 AM",
+    "closeTime": "06:00 PM",
+    "kioskOpen": true,
+    "manualIdEntry": true,
+    "autoTimeout": true
+  },
+  "admins": [
+    {
+      "id": "ADM-001",
+      "name": "Super Admin",
+      "username": "superadmin",
+      "password": "superadmin123",
+      "role": "super_admin",
+      "status": "Active",
+      "createdAt": "2026-05-16"
+    },
+    {
+      "id": "ADM-002",
+      "name": "Library Admin",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin",
+      "status": "Active",
+      "createdAt": "2026-05-16"
+    },
+    {
+      "id": "ADM-003",
+      "name": "Pending Admin Request",
+      "username": "pendingadmin",
+      "password": "pending123",
+      "role": "admin",
+      "status": "Pending",
+      "createdAt": "2026-05-16"
+    }
+  ],
+  "attendance": [
+    {"id": "STU-001", "name": "Maria Santos", "type": "Student", "date": "2026-05-15", "timeIn": "08:12 AM", "timeOut": "", "status": "Inside", "source": "kiosk"},
+    {"id": "FAC-002", "name": "Prof. Jose Reyes", "type": "Faculty", "date": "2026-05-15", "timeIn": "08:45 AM", "timeOut": "", "status": "Inside", "source": "kiosk"},
+    {"id": "VIS-003", "name": "Juan dela Cruz", "type": "Visitor", "date": "2026-05-15", "timeIn": "09:10 AM", "timeOut": "10:30 AM", "status": "Exited", "source": "kiosk"},
+    {"id": "STU-004", "name": "Ana Lim", "type": "Student", "date": "2026-05-15", "timeIn": "09:22 AM", "timeOut": "11:00 AM", "status": "Exited", "source": "manual"},
+    {"id": "FAC-005", "name": "Dr. Carmen Villanueva", "type": "Faculty", "date": "2026-05-14", "timeIn": "07:55 AM", "timeOut": "05:00 PM", "status": "Exited", "source": "kiosk"},
+    {"id": "STU-006", "name": "Rico Bautista", "type": "Student", "date": "2026-05-14", "timeIn": "10:00 AM", "timeOut": "12:30 PM", "status": "Exited", "source": "manual"},
+    {"id": "VIS-007", "name": "Leticia Gomez", "type": "Visitor", "date": "2026-05-14", "timeIn": "01:15 PM", "timeOut": "03:00 PM", "status": "Exited", "source": "kiosk"},
+    {"id": "STU-008", "name": "Bryan Cruz", "type": "Student", "date": "2026-05-13", "timeIn": "08:30 AM", "timeOut": "04:45 PM", "status": "Exited", "source": "kiosk"}
+  ],
+  "books": [
+    {"isbn": "978-001", "title": "Introduction to Algorithms", "author": "Cormen et al.", "category": "Computer Science", "copies": 5, "borrowed": 0},
+    {"isbn": "978-002", "title": "Clean Code", "author": "Robert C. Martin", "category": "Computer Science", "copies": 3, "borrowed": 1},
+    {"isbn": "978-003", "title": "Design Patterns", "author": "Gang of Four", "category": "Computer Science", "copies": 2, "borrowed": 2},
+    {"isbn": "978-004", "title": "Advances in Electronics", "author": "Smith & Jones", "category": "Engineering", "copies": 4, "borrowed": 0},
+    {"isbn": "978-005", "title": "The Pragmatic Programmer", "author": "Hunt & Thomas", "category": "Computer Science", "copies": 6, "borrowed": 0},
+    {"isbn": "978-006", "title": "Culture on Display", "author": "Macdonald", "category": "Social Science", "copies": 2, "borrowed": 1}
+  ],
+  "users": [
+    {"id": "STU-001", "name": "Maria Santos", "type": "Student", "email": "m.santos@uni.edu", "registered": "2024-08-01", "status": "Active", "faceEnrolled": true},
+    {"id": "FAC-002", "name": "Prof. Jose Reyes", "type": "Faculty", "email": "j.reyes@uni.edu", "registered": "2023-06-15", "status": "Active", "faceEnrolled": true},
+    {"id": "STU-003", "name": "Ana Lim", "type": "Student", "email": "a.lim@uni.edu", "registered": "2024-08-01", "status": "Active", "faceEnrolled": true},
+    {"id": "VIS-004", "name": "Juan dela Cruz", "type": "Visitor", "email": "jdc@gmail.com", "registered": "2026-05-15", "status": "Temp", "faceEnrolled": true},
+    {"id": "FAC-005", "name": "Dr. Carmen Villanueva", "type": "Faculty", "email": "c.villanueva@uni.edu", "registered": "2022-01-10", "status": "Active", "faceEnrolled": true}
+  ]
+}
